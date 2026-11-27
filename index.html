@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Fortune Cookie 🥠</title>
+
+<title>Fortune Cookie</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -14,283 +16,252 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 32px 18px;
+  min-height: 100dvh;
+  background: #f5f1e8;
+  color: #28251f;
   font-family: Georgia, serif;
-  color: #65401f;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at top, #fff7e9, transparent 70%),
-    linear-gradient(135deg, #fff0d9, #ffebcf);
-}
-
-.container {
-  width: 100%;
-  max-width: 650px;
-  margin: 0 auto;
-}
-
-.cookie {
-  font-family: Georgia, serif;
-  font-size: 76px;
-  line-height: 1.2;
-  margin: 0 auto 12px;
-  filter: drop-shadow(0 5px 4px #b98a4c35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
 }
 
 h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(30px, 7vw, 43px);
-  line-height: 1.2;
-  margin: 10px 0 14px;
-  font-weight: bold;
-  color: #74421f;
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin: 0 0 45px;
+  text-align: center;
 }
-
-.subtitle {
-  font-size: 17px;
-  line-height: 1.6;
-  color: #997354;
-  margin-bottom: 42px;
-}
-
 
 .paper {
-  position: relative;
-  overflow: hidden;
-  width: 90%;
-  max-width: 500px;
-  margin: 0 auto 32px;
-  padding: 28px 18px 25px;
-
-  background:
-    radial-gradient(ellipse at 15% 25%, #d9c5a3 0.6px, transparent 1px),
-    radial-gradient(ellipse at 75% 65%, #d9c5a3 0.7px, transparent 1.2px),
-    linear-gradient(100deg, #fffaf0, #f8edda, #fff9ee);
-
-  background-size: 13px 15px, 17px 19px, auto;
-  border: 1px solid #e2cba7;
-  border-radius: 5px;
-  box-shadow: 0 9px 18px #8b62302b;
+  width: 100%;
+  max-width: 460px;
+  padding: 25px 22px 20px;
+  background: #fffef8;
+  border: 1px solid #e8e3d8;
+  border-radius: 0;
+  box-shadow: 1px 5px 12px rgba(52, 37, 13, 0.10);
+  text-align: center;
+  transform: rotate(-1deg);
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-
-.paper::before,
-.paper::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 88px;
-  height: 25px;
-  background: #2858a4;
-}
-
-.paper::before {
-  top: 0;
-}
-
-.paper::after {
-  bottom: 0;
-}
-
-#fortune {
-  position: relative;
-  z-index: 1;
-  font-family: Georgia, serif;
-  font-size: clamp(20px, 4.8vw, 29px);
-  line-height: 1.55;
-  color: #174b9a;
-  margin: 0 0 24px;
-}
-
-.lucky {
-  position: relative;
-  z-index: 1;
-  font-family: Georgia, serif;
-  color: #174b9a;
-  font-size: clamp(16px, 4vw, 22px);
-  line-height: 1.6;
+.quote {
+  font-size: 18px;
+  line-height: 1.5;
   margin: 0;
 }
 
-button {
-  display: block;
-  width: min(100%, 440px);
-  margin: 0 auto;
-  padding: 20px 16px;
-  border: 1px solid #e6b35f;
-  border-radius: 15px;
-  background: linear-gradient(110deg, #ffcf78, #f5b94f);
-  box-shadow: 0 7px 13px #8b623035;
-  color: #704019;
-  font-family: Georgia, serif;
-  font-size: clamp(15px, 3.5vw, 19px);
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+.numbers {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 16px 0 0;
+  color: #514c42;
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 18px #8b623040;
+.reveal {
+  animation: reveal 0.4s ease;
 }
 
-button:active {
-  transform: scale(0.98);
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg);
+  }
 }
 
-.divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin: 36px auto 22px;
-  color: #c28b45;
-  font-size: 29px;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  width: 90px;
-  height: 1px;
-  background: #c28b45;
-}
-
-.footer {
-  color: #997354;
-  font-family: Georgia, serif;
-  font-size: 18px;
-  line-height: 1.7;
-  margin: 0 auto;
-  padding-bottom: 20px;
-}
-
-.sparkle {
-  color: #d9a044;
-}
-
-@media (max-width: 400px) {
-  body {
-    padding: 26px 14px;
+@media (max-width: 480px) {
+  h1 {
+    font-size: 28px;
   }
 
   .paper {
-    padding: 36px 17px 32px;
+    padding: 22px 15px;
   }
 
-  .paper::before,
-  .paper::after {
-    width: 65px;
-    height: 20px;
+  .quote {
+    font-size: 16px;
   }
 
-  .subtitle {
-    margin-bottom: 32px;
+  .numbers {
+    font-size: 10px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
 </style>
 </head>
 
 <body>
-<main class="container">
 
-  <div class="cookie">🥠</div>
+<h1>Fortune Cookie</h1>
 
-  <h1>Your Fortune Cookie</h1>
+<button class="paper" id="paper"
+        onclick="newFortune()"
+        aria-label="Reveal another fortune"
+        aria-live="polite">
 
-  <p class="subtitle">
-    A little message from the universe <span class="sparkle">✨</span>
-  </p>
+  <p class="quote" id="quote"></p>
 
-  <section class="paper" aria-live="polite">
-    <p id="fortune">Your next adventure is closer than you think.</p>
-    <p class="lucky" id="numbers">Lucky Numbers 3, 11, 18, 27, 35, 42</p>
-  </section>
+  <p class="numbers" id="numbers"></p>
 
-  <button onclick="newFortune()">
-    🥠 &nbsp; OPEN ANOTHER COOKIE
-  </button>
-
-  <div class="divider">♡</div>
-
-  <p class="footer">
-    <span class="sparkle">✦</span>
-    Take what inspires you<br>
-    and share a little kindness.
-    <span class="sparkle">✦</span>
-  </p>
-
-</main>
+</button>
 
 <script>
+
 const fortunes = [
-  "Your dreams are never silly; depend on them to guide you.",
-  "A little kindness can change someone's whole day.",
-  "Your future holds a beautiful surprise.",
-  "Believe in yourself, especially on difficult days.",
-  "Small steps can lead to wonderful places.",
-  "Something good is quietly finding its way to you.",
-  "Your courage will open an unexpected door.",
-  "The best adventures begin with a curious heart.",
-  "Trust the timing of your own journey.",
-  "A new friendship may bring unexpected happiness.",
-  "Your kindness will return to you in surprising ways.",
-  "Make room for the things that make you smile.",
-  "You are closer to your goal than you realise.",
-  "Today is a lovely day to begin again.",
-  "A little patience will bring a clearer answer.",
-  "Your imagination is one of your greatest gifts.",
-  "The right opportunity may arrive in a small package.",
-  "Let your heart be brave enough to try.",
-  "Happiness often hides in the simplest moments.",
-  "You have more strength than you know.",
-  "A positive thought can brighten a cloudy day.",
-  "Follow the path that makes you feel alive.",
-  "Someone appreciates you more than you realise.",
-  "A fresh start can begin at any moment.",
-  "Your next chapter may be your favourite one.",
-  "Be proud of how far you have already come.",
-  "Good things grow when you give them time.",
-  "An unexpected moment will make you smile.",
-  "Your uniqueness is your quiet superpower.",
-  "Choose hope, even when the road feels long.",
-  "A little adventure will refresh your spirit.",
-  "Your efforts are building something wonderful.",
-  "Listen closely; inspiration is all around you.",
-  "The smallest step forward still counts.",
-  "You deserve the same kindness you give others.",
-  "A wonderful memory is waiting to be made.",
-  "Let go of what no longer helps you grow.",
-  "Your next idea could be your best one yet.",
-  "Be open to happiness in unexpected places.",
-  "The world is brighter with your kindness in it.",
-  "A brave choice will bring you new possibilities.",
-  "Give yourself permission to enjoy the moment.",
-  "You are allowed to grow at your own pace.",
-  "A little laughter will make today better.",
-  "Your persistence will lead to progress.",
-  "Beautiful things often begin with a simple yes.",
-  "The universe has more surprises in store for you.",
-  "Share your light; it may be exactly what someone needs.",
-  "Today holds a reason to be grateful.",
-  "Your kindness today will return to you threefold."
+
+["A wonderful opportunity will appear when you least expect it.", [3, 11, 18, 27, 42]],
+
+["Your kindness today will return to you threefold.", [5, 14, 22, 31, 46]],
+
+["A new adventure is closer than you think.", [7, 16, 25, 34, 49]],
+
+["The smallest step forward can lead to your greatest success.", [2, 13, 21, 36, 44]],
+
+["Good fortune favors the courage to begin.", [8, 17, 23, 32, 41]],
+
+["Someone is about to bring unexpected joy into your life.", [4, 12, 26, 35, 48]],
+
+["Your patience is quietly building something extraordinary.", [6, 19, 24, 38, 45]],
+
+["A dream you almost forgot is ready to bloom.", [1, 15, 28, 33, 47]],
+
+["Trust your instincts; they know the way forward.", [9, 18, 27, 39, 43]],
+
+["Happiness will find you in an ordinary moment.", [10, 20, 29, 37, 50]],
+
+["A pleasant surprise will brighten your coming days.", [3, 14, 24, 36, 45]],
+
+["Your next great idea will come when you relax.", [6, 11, 22, 34, 48]],
+
+["Believe in yourself, especially when the path seems uncertain.", [2, 17, 26, 39, 44]],
+
+["A friendship will open the door to a new opportunity.", [5, 16, 28, 31, 47]],
+
+["The universe rewards those who keep an open heart.", [7, 12, 23, 35, 42]],
+
+["A little risk may bring a wonderful reward.", [1, 19, 25, 33, 46]],
+
+["Your hard work is about to speak for itself.", [8, 13, 21, 37, 49]],
+
+["Love grows where laughter and honesty meet.", [4, 15, 27, 32, 50]],
+
+["A change of scenery will refresh your spirit.", [9, 14, 29, 38, 41]],
+
+["The answer you seek may be simpler than you imagine.", [10, 18, 24, 34, 43]],
+
+["Money may come from an unexpected direction.", [3, 17, 26, 40, 48]],
+
+["You are closer to your goal than you realize.", [6, 12, 25, 31, 44]],
+
+["A generous heart attracts beautiful experiences.", [2, 16, 23, 37, 45]],
+
+["Today is a good day to turn a maybe into a yes.", [5, 11, 28, 39, 47]],
+
+["Your unique talents will soon be noticed.", [7, 19, 22, 33, 50]],
+
+["A peaceful mind makes room for a lucky breakthrough.", [1, 13, 27, 36, 42]],
+
+["Someone appreciates you more than they say.", [4, 18, 21, 35, 49]],
+
+["An old problem will soon reveal a new solution.", [8, 15, 24, 32, 46]],
+
+["Your future holds a reason to celebrate.", [9, 12, 26, 38, 43]],
+
+["Say yes to the invitation that sparks your curiosity.", [10, 17, 29, 34, 41]],
+
+["A bold choice today may become tomorrow's best memory.", [3, 16, 22, 37, 48]],
+
+["Your confidence is the key that opens the next door.", [5, 14, 25, 33, 45]],
+
+["A lucky coincidence will arrive at just the right time.", [2, 11, 28, 40, 47]],
+
+["The people you meet today may shape your tomorrow.", [6, 19, 23, 31, 50]],
+
+["Let go of what weighs you down to welcome what lifts you up.", [1, 15, 24, 36, 44]],
+
+["Your next chapter will be brighter than your last.", [7, 13, 27, 39, 46]],
+
+["A little humor will turn a difficult day around.", [4, 17, 21, 34, 42]],
+
+["An unexpected message will bring good news.", [8, 12, 29, 35, 49]],
+
+["Your persistence will turn an obstacle into a stepping stone.", [9, 16, 26, 32, 45]],
+
+["The right moment often comes after you take the first step.", [10, 14, 23, 38, 47]],
+
+["A new connection will inspire an exciting possibility.", [3, 18, 25, 41, 46]],
+
+["Give yourself credit for how far you have come.", [5, 12, 27, 33, 48]],
+
+["A quiet act of kindness will make a lasting difference.", [2, 19, 22, 36, 43]],
+
+["Your luck improves when you make room for new ideas.", [6, 15, 28, 37, 41]],
+
+["Something you share today will return as a blessing.", [1, 11, 24, 35, 50]],
+
+["The courage to change your mind is a special strength.", [7, 17, 26, 34, 44]],
+
+["A joyful occasion is waiting just around the corner.", [4, 13, 29, 32, 47]],
+
+["Your best investment is the time you spend growing.", [8, 18, 21, 39, 45]],
+
+["A little faith and a little action can change everything.", [9, 14, 25, 37, 42]],
+
+["Good things are gathering momentum in your life.", [10, 16, 23, 31, 49]]
+
 ];
 
-function newFortune() {
-  const index = Math.floor(Math.random() * fortunes.length);
-  document.getElementById("fortune").textContent = fortunes[index];
+let previous = -1;
 
-  const nums = [];
-  while (nums.length < 6) {
-    const n = Math.floor(Math.random() * 49) + 1;
-    if (!nums.includes(n)) nums.push(n);
-  }
+function newFortune() {
+
+  let random;
+
+  do {
+    random = Math.floor(Math.random() * fortunes.length);
+  } while (random === previous);
+
+  previous = random;
+
+  const fortune = fortunes[random];
+
+  document.getElementById("quote").textContent =
+    fortune[0];
 
   document.getElementById("numbers").textContent =
-    "Lucky Numbers " + nums.join(", ");
+    "Lucky numbers: " + fortune[1].join(" · ");
+
+  const paper = document.getElementById("paper");
+
+  paper.classList.remove("reveal");
+
+  void paper.offsetWidth;
+
+  paper.classList.add("reveal");
+
 }
 
 newFortune();
+
 </script>
+
 </body>
 </html>
